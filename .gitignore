@@ -1,3 +1,6 @@
 launchs/
 **/__pycache__
 sample/generated/
+songgeneration_v2_large
+third_party
+ckpt
