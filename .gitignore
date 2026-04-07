@@ -5,4 +5,6 @@ songgeneration_v2_large
 third_party
 ckpt
 runtime
+tmp/
+.ipynb_checkpoints/
 

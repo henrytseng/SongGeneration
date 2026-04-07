@@ -123,7 +123,7 @@ def generate(args, version = 'v1'):
     
 
     separator = Separator()
-    auto_prompt = torch.load('tools/new_auto_prompt.pt')
+    auto_prompt = torch.load('tools/new_auto_prompt.pt', weights_only=False)
     audio_tokenizer = builders.get_audio_tokenizer_model(cfg.audio_tokenizer_checkpoint, cfg)
     audio_tokenizer = audio_tokenizer.eval().cuda()
     with open(input_jsonl, "r") as fp:
@@ -337,7 +337,7 @@ def generate_lowmem(args, version = 'v1'):
         separator = Separator()
         audio_tokenizer = builders.get_audio_tokenizer_model(cfg.audio_tokenizer_checkpoint, cfg)
         audio_tokenizer = audio_tokenizer.eval().cuda()
-    auto_prompt = torch.load('tools/new_auto_prompt.pt')
+    auto_prompt = torch.load('tools/new_auto_prompt.pt', weights_only=False)
     new_items = []
     for line in lines:
         item = json.loads(line)
@@ -424,9 +424,11 @@ def generate_lowmem(args, version = 'v1'):
 
     # Define model or load pretrained model
     audiolm = builders.get_lm_model(cfg, version=version)
-    checkpoint = torch.load(ckpt_path, map_location='cpu')
+    checkpoint = torch.load(ckpt_path, map_location='cpu', mmap=True)
     audiolm_state_dict = {k.replace('audiolm.', ''): v for k, v in checkpoint.items() if k.startswith('audiolm')}
     audiolm.load_state_dict(audiolm_state_dict, strict=False)
+    del checkpoint
+    gc.collect()
     audiolm = audiolm.eval()
 
     offload_audiolm = True if 'offload' in cfg.keys() and 'audiolm' in cfg.offload else False
@@ -586,7 +588,7 @@ if __name__ == "__main__":
         res_mem = (total - reserved) / 1024 / 1024 / 1024
         print(f"reserved memory: {res_mem}GB")
 
-        model_name = args.ckpt_path.split("/")[-1].lower().replace('-', '_')
+        model_name = os.path.basename(os.path.normpath(args.ckpt_path)).lower().replace('-', '_')
         if model_name == 'songgeneration_base' or model_name == 'songgeneration_base_new' or model_name == 'songgeneration_base_full':
             if res_mem > 24 and not args.low_mem:
                 print("use generate")

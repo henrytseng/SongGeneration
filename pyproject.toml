@@ -11,8 +11,10 @@ dependencies = [
     "einops>=0.8.1",
     "einops-exts==0.0.4",
     "flashy>=0.0.2",
+    "gradio>=5.14.0",
     "huggingface-hub==0.25.2",
     "julius>=0.2.7",
+    "jupyter>=1.1.1",
     "k-diffusion==0.1.1",
     "kaldiio>=2.18.1",
     "lameenc>=1.8.1",
@@ -30,4 +32,10 @@ dependencies = [
     "vector-quantize-pytorch>=1.22.17",
     "wheel>=0.45.1",
     "x-transformers>=2.3.25",
+]
+
+[dependency-groups]
+dev = [
+    "gradio>=5.14.0",
+    "jupyter>=1.1.1",
 ]
