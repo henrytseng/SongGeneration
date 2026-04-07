@@ -1,3 +1,4 @@
+#!/bin/bash
 # export USER=root
 export PYTHONDONTWRITEBYTECODE=1
 export TRANSFORMERS_CACHE="$(pwd)/third_party/hub"
